@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Thermal mutual information and the total charge of a disk in a quantum double},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{\mathrm D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tpi}{\widetilde{\pi}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Thermal mutual information and the total charge\\of a disk in a quantum double}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of the mutual information across a long cut is due to the total anyon charge inside it?
+For Abelian models of Kitaev's quantum double, Iblisdir, P\'erez-Garc\'ia, Aguado and Pachos showed how the correction to the area law for mutual information depends on the thermal charge law. They conjectured that in general the correction is minus the relative entropy of that law with respect to the squared quantum dimensions. We study the quantum double of any finite group on a sphere made from two square disks joined by a belt of plaquettes. For disks of side \(2m\) we prove this form of the correction, up to \(O_G(\log(2m)/m)\) uniformly in the inverse temperature. In the joint scaling \(m^2e^{-\beta}=s>0\) we compute a strictly positive coefficient of the error at that order. When the exterior tends to infinity first, we obtain a one-sided bound and the exact exponential rate of decay at fixed temperature. The proof separates the multiplicities inside the disks from the degrees of freedom at the cut and compares the latter with a projection that matches the two boundary charges.
+\end{abstract}
+
+\section{The question and the geometry}
+
+\paragraph{What is known.}
+For the toric code, the case \(G=\mathbb Z_2\), Castelnovo and Chamon \cite{CC} computed the entropies and the
+mutual information at positive temperature exactly, and found that the order of the zero-temperature and large-size
+limits matters. Iblisdir, P\'erez-Garc\'ia, Aguado and Pachos showed for Abelian models how the thermal correction depends on the charge law and conjectured its form in general \cite{IPAP1,IPAP}. It is restated for quantum doubles and
+string-net models, and evaluated there, in \cite[Eqs.~(68)--(70)]{RFSV} and \cite[Eqs.~(60)--(62)]{SRF}.
+With the convention \(I=\alpha L-\gamma\) for a cut of length \(L\), the proposed topological term is
+\[
+ -\gamma=-\D(P\Vert\pi),\qquad
+ \D(P\Vert\pi)=\sum_a P_a\log(P_a/\pi_a),\qquad
+ \pi_a=d_a^2/\mathcal D^2.
+\]
+Here \(P\) is the charge distribution inside a contractible cut, \(d_a\) are quantum dimensions and \(\mathcal D^2=\sum_a d_a^2\). All logarithms are natural. At fixed positive temperature both sides of the proposed correction can tend to zero. A more discriminating test lets the temperature fall as the area grows so that the expected number of thermal defects remains of order one.
+
+\paragraph{What is proved here.}
+We prove this asymptotic formula, for every finite group \(G\), for a specified family of genus-zero cuts in the full edge Hilbert space of a finite-group quantum double. For Abelian \(G\) the dependence on the charge law is that of \cite{IPAP1,IPAP}. What is new is the non-Abelian case and, for every \(G\), the error bound uniform in the temperature and the term of order \((\log m)/m\). The two orders of limits give different charge laws. Section~\ref{sec:infty} treats the exterior-first limit separately. The theorem concerns ordinary bipartite mutual information. It does not identify every multipartite subtraction prescription or settle the formula for general string-net models.
+
+\paragraph{Two disks.}\label{nt:group}
+Take two copies of the square grid on \(\{-m,\ldots,m\}^2\), \(m\ge1\), and number their boundary vertices in corresponding cyclic order. There are \(L=8m\) vertices on each rim. Join corresponding vertices by \(L\) new edges, called spokes. Consecutive spokes and the two rim edges between them bound a quadrilateral. The two disks and these \(L\) quadrilaterals form a cellulation of the sphere. Let \(X\) contain all edges of the first disk, including its rim. The complement \(Y\) contains the second disk and the spokes. Spokes are oriented from the first disk to the second. Both rims follow the same numbering.
+
+\paragraph{Hamiltonian.}
+Write \(g=|G|\ge2\) for a finite group with identity \(e\). Each edge carries \(\ell^2(G)\). Reversing an orientation inverts its group element. Gauge transformation by \(k_v\) at each vertex sends an edge value \(x_{uv}\) to \(k_v x_{uv} k_u^{-1}\). Write \(U_v(k)\) for the one-vertex action. The commuting projections
+\[
+ A_v=g^{-1}\sum_k U_v(k),\qquad
+ B_f=\one[\text{the ordered holonomy around }f\text{ equals }e]
+\]
+define \(H=\sum_v(1-A_v)+\sum_f(1-B_f)\) \cite{Kitaev}. Let the state be \(e^{-\beta H}/\Tr e^{-\beta H}\). We write \(I(X:Y)=S(X)+S(Y)-S(XY)\), with von Neumann entropies. Our energy unit is the cost of a single failed check.
+
+Set\label{nt:q}
+\[
+ q=e^{-\beta},\quad r=r(q)=\frac{1-q}{1+(g-1)q},\quad
+ \nu=r\delta_e+(1-r)u,\quad \ell=\D(\nu\Vert u),
+ \qquad u(k)=1/g.
+\]
+Thus \(\ell\) runs from \(0\) to \(\log g\) as the inverse temperature increases. A charge \(a=(C,\sigma)\) consists of a conjugacy class with representative \(c\) and an irreducible representation of its centralizer \(Z(c)\). Write
+\[
+ d_a=|C|\dim\sigma,\qquad \pi_a=d_a^2/g^2,\qquad
+ a^\star=(C,\overline{\sigma}).
+\]
+The star denotes the matching label in our common rim orientation. The charge projectors on \(X\) are specified in \eqref{eq:za}, and \(P\) always denotes their law in the \emph{coupled} system unless expressly qualified.
+
+\begin{theorem}\label{thm:main}
+Uniformly for \(0\le\beta\le\infty\),
+\begin{equation}\label{eq:main}
+ I(X:Y)=2L\ell-\D(P\Vert\pi)+O_G\left(\frac{\log(2m)}m\right).
+\end{equation}
+For \(s>0\) fixed and \(q=s/m^2\), the error has the expansion
+\begin{equation}\label{eq:sharp}
+ I(X:Y)-2L\ell+\D(P\Vert\pi)
+ =-2s\frac{\dd}{\dd s}\log\mathcal F(s)\,\frac{\log m}{m}+O_{G,s}(m^{-1}),
+\end{equation}
+where, with \(z_k=|Z(k)|\),
+\begin{equation}\label{eq:profile}
+ \mathcal F(s)=g\sum_{k\in G}e^{-8gs\one[k\ne e]}
+ \left(\frac{e^{-8(g-z_k)s}}{z_k}
+      +\left(1-\frac1{z_k}\right)e^{-8gs}\right).
+\end{equation}
+The coefficient of \((\log m)/m\) is strictly positive.
+\end{theorem}
+
+The charge profile itself is given in Proposition~\ref{cor:profile} below. The \(2L\) in the leading term counts \(L\) crossing stars and \(L\) crossing faces. The leading coefficient is fixed by the model before any subtraction. A finite-size partition function for general quantum doubles on closed surfaces is known \cite{RDSVF}. Here we use a version with two temperatures to isolate the contribution of checks at the cut. The disk calculation builds on the boundary algebra and total-charge formula of Shmalo \cite{YS}. We include the argument because the two disks have different numbers of internal stars.
+
+\section{The degrees of freedom at the cut}
+
+Write \(\tau\) for normalized matrix trace, with subscripts for the relevant tensor factors. Densities in the proof are relative to \(\tau\). In particular the identity is a normalized density. After dividing each Gibbs factor by its single-check scalar mean \((1+(g-1)q)/g\), the factors become
+\[
+ V_v=1+r\sum_{k\ne e}U_v(k),\qquad F_f=1+r(gB_f-1).
+\]
+Let \(W_X,W_Y\) be the products of all factors fully supported on their respective sides. The second product includes the stars on the second rim since they act on the spokes in \(Y\).
+
+On \(X\) use the oriented rim labels \(x_i\), with indices modulo \(L\). On \(Y\) use \(y_i=s_{i+1}^{-1}x'_i s_i\), where \(s_i\) is the spoke variable and \(x'_i\) the second rim label. Under the split gauge transformation \(\kappa\in G^L\) at the first rim, \(s_i\mapsto s_i\kappa_i^{-1}\). Both \(x_i\) and \(y_i\) transform as \(x_i\mapsto\kappa_{i+1}x_i\kappa_i^{-1}\). On either side let \(\Z\) be the algebra generated by the label projections \(Q_x\) and the corresponding unitaries \(U_\kappa\), using \(x\) as a generic label.
+
+\begin{lemma}\label{lem:alg}
+On each side \(\tau(Q_x U_\kappa)=g^{-L}\one[\kappa=e]\). The simple blocks of \(\Z\) are indexed by \(a\) and have sizes \(g^{L-1}d_a\). Their central projections have trace \(\pi_a\).
+\end{lemma}
+\begin{proof}
+If a diagonal entry survives, \(\kappa\) stabilizes the rim labels. The \(\kappa_i\) are then mutually conjugate. On \(X\) at least one rim vertex has an inward edge, forcing its component to be trivial. On \(Y\) each spoke forces its component to be trivial. Rim labels on either side are independent uniform under trace, on \(Y\) conditionally on the spokes. This proves the trace identity and gives orthogonality of the monomials \(Q_x U_\kappa\).
+
+Orbits are indexed by the conjugacy class of \(h=x_{L-1}\cdots x_0\). The stabilizer acts through \(\kappa_0\in Z(h)\), with the remaining components uniquely fixed by transport along the rim. Choose a reference label on each orbit and a transformation from it to every other label. An arrow from one label to another is then a matrix unit together with a stabilizer element, with composition given by matrix multiplication and the stabilizer product. There are \(g^{L-1}|C|\) labels in the orbit. Decomposing the stabilizer group algebra gives the block sizes.
+
+Choose \(t_hct_h^{-1}=h\) for \(h\in C\). The usual central idempotent in the stabilizer algebra gives
+\begin{equation}\label{eq:za}
+ z_a=\frac{\dim\sigma}{|Z(c)|}
+ \sum_{x:\,h(x)\in C} Q_x\!
+ \sum_{\kappa:\,\kappa x=x}\chi_\sigma(t_h^{-1}\kappa_0^{-1}t_h)U_\kappa.
+\end{equation}
+The identity transformation alone contributes to the trace, giving \(|C|(\dim\sigma)^2/(g|Z(c)|)=\pi_a\).
+\end{proof}
+
+The products \(W_X,W_Y\) commute with the respective boundary algebras. On \(Y\) the second rim stars leave the transported labels invariant, and they act on opposite ends of the spokes from the first rim action. Face factors are gauge invariant. An interior star on \(X\) leaves the first rim labels unchanged.
+
+\begin{lemma}[Disk weights]\label{lem:disk}
+On each side \(\tau(W)=1\). The restriction of \(\tau(W\,\cdot)\) to \(\Z\) has density \(\sum_a(p(a)/\pi_a)z_a\). Put \(N=4m^2\), \(M_X=(2m-1)^2\), \(M_Y=(2m+1)^2\), and use \(M=M_X\) or \(M_Y\). With \(b_k=r+(1-r)z_k/g\),
+\begin{equation}\label{eq:law}
+ p(a)=\frac{|C|\dim\sigma}{|Z(c)|}
+ \sum_{k\in Z(c)} \chi_\sigma(k^{-1}) r^{M\one[k\ne e]}
+ \left(r^N\one[c=e]+\frac{b_k^N-r^N}{z_k}\right).
+\end{equation}
+The exponent zero always gives one. Denote the two densities by \(w=\sum w_a z_a\) and \(v=\sum v_a z_a\). Then
+\begin{align}
+ 0\le w,v\le g^2,\qquad w_{\rm vac},v_{\rm vac}&\ge1,\label{eq:weights}\\
+ \delta=\norm{w-1}_\infty+\norm{v-1}_\infty&\le C_G e^{-c_Gm^2 q}.\label{eq:decay}
+\end{align}
+Each density on its own side is bounded below by \((1-r^M)(1-r^N)\).
+\end{lemma}
+\begin{proof}
+We recall the counting of the face variables. On a connected graph fix a root and a spanning tree. A configuration is specified bijectively by its tree labels and the holonomies of the non-tree edges closed to the root along the tree. For a disk the \(N\) based face loops may be chosen as another free system of generators with ordered product the boundary. For example, remove a small open disk from each face. The punctured disk retracts to the graph, and disjoint arcs from the root to the small circles, ordered at the root, give the generators by cutting the punctured disk open. Retraction preserves the conjugacy class of each face holonomy. Changing free generators acts bijectively on \(G^N\). Thus these face variables are independent uniform under trace, and the face weights tilt each to \(\nu\). On \(Y\) retain the pendant spokes in the tree, using the first spoke to transport the boundary word to the root.
+
+Expand the star factors. For a diagonal entry to survive, the gauge elements at the two ends of every edge must be conjugate by that edge label. With no boundary transformation inserted the gauge is pinned to the identity, proving normalization. The restriction is tracial since \(W\) commutes with \(\Z\), so its density is central.
+
+With \eqref{eq:za} inserted, fix the gauge \(k\) at the root. Its transport exists precisely if every based loop holonomy commutes with \(k\), and then it is unique. The resulting weight of the \(M\) summed stars is \(r^{M\one[k\ne e]}\). On \(Y\) the spoke endpoints account for the imposed rim transformations and all vertices of the second disk carry summed stars. The loop condition restricts the \(N\) independent face variables to \(Z(k)\). Their unnormalized law there is \(r\delta_e+(1-r)z_k u_{Z(k)}/g\). Its \(N\)-fold convolution has mass \(r^N\one[c=e]+(b_k^N-r^N)/z_k\) at \(c\in Z(k)\). Conjugating the boundary holonomy to \(c\) and summing over its class proves \eqref{eq:law}.
+
+The identity summand alone gives the vacuum lower bound because the remaining vacuum summands are nonnegative. The general upper bound follows from \(\pi_a\ge g^{-2}\). The identity summand differs from \(\pi_a\) by \(O_G(r^N)\) and the other summands are \(O_G(r^M)\), proving \eqref{eq:decay}. For the last bound hold the face weights fixed and use a separate star parameter. Formula \eqref{eq:law} is affine in its \(M\)-th power. The endpoint at star parameter one is a probability law, and the endpoint at zero dominates \((1-r^N)\pi\) by the identity summand.
+\end{proof}
+
+\section{A comparison at the belt}
+
+Give the crossing checks their own parameter \(t=e^{-\beta_{\partial}}\), leaving \(q\) fixed in both disks. Write \(C(t)\) for the product of their normalized factors. These are
+\[
+ 1+r(t)\sum_{k\ne e} U_i^X(k)\otimes U_i^Y(k),
+ \qquad 1+r(t)\big(g\one[x_i=y_i]-1\big),\qquad 0\le i<L.
+\]
+Write \(C=C(q)\), \(C_0=C(0)\). The subscript zero denotes the zero-temperature belt.
+
+\begin{lemma}\label{lem:belt}
+The partial normalized traces of \(C(t)\) on either side are the identity. Moreover
+\[
+ \tau|C-C_0|\le 2\min(1,2L(g-1)q),\qquad
+ (z_a\otimes 1)C_0=(1\otimes z_{a^\star})C_0 .
+\]
+\end{lemma}
+\begin{proof}
+Expand the crossing stars and resolve the label projections. Lemma~\ref{lem:alg} kills every nonidentity transformation under either partial trace. Each remaining face factor averages to one. The same proof works with an independent parameter for every factor. Comparing polynomial coefficients shows that the \(2L\) checks under trace are independent with success probability \(1/g\). Under the density \(C\) their failure probability is \(b=(g-1)q/(1+(g-1)q)\). Now \(C_0\) is \(g^{2L}\) times their joint success projection. The trace distance without the factor one half is \(2(1-(1-b)^{2L})\).
+
+On the range of \(C_0\) the two labels agree and the simultaneous gauge action is trivial. In \eqref{eq:za} acting on this range, move \(U_\kappa^X\) to \((U_\kappa^Y)^{-1}\), commute the latter past \(Q_x^X\), and replace \(Q_x^X\) by \(Q_x^Y\) on the range. The new projection commutes with the transformation since \(\kappa x=x\). Inverting \(\kappa\) in the stabilizer sum conjugates the character. This proves the matching formula.
+\end{proof}
+
+Set
+\[
+ Z(t)=\tau(wv C(t)),\qquad h(t)=wv C(t)/Z(t),\qquad
+ Z=Z(q),\quad h=h(q).
+\]
+Products across the two sides suppress tensor signs. The central densities \(w,v\) commute with the belt algebra. In particular
+\begin{align}
+ Z(0)&=\sum_a\pi_a w_a v_{a^\star}\ \ge \pi_{\rm vac},\label{eq:z0}\\
+ h_X(0)&=\tau_Y h(0)=\sum_a\frac{w_a v_{a^\star}}{Z(0)}z_a,\qquad
+ P_{0,a}=\pi_a w_a v_{a^\star}/Z(0).
+ \label{eq:p0}
+\end{align}
+Here \(P_0\) refers to freezing only the belt. The actual charge law is \(P_a=\tau(h(z_a\otimes1))\).
+
+\begin{lemma}[Exact reduction]\label{lem:mi}
+For \(q>0\), with \(h_X=\tau_Y h\) and \(h_Y=\tau_X h\),
+\begin{align}
+ I(X:Y)&=\tau(h\log C)+J(C),\label{eq:exact}\\
+ J(C)&=\frac{\tau(C\,wv\log(wv))}{Z}-\log Z
+       -\tau_X(h_X\log h_X)-\tau_Y(h_Y\log h_Y).\label{eq:j}
+\end{align}
+With disk parameters held fixed, \(J(C_0)=-\D(P_0\Vert\pi)\).
+\end{lemma}
+\begin{proof}
+The physical density is \(W_XW_Y C/Z\). In a representation of either boundary algebra the Hilbert space is a direct sum of a simple matrix factor tensored with a multiplicity space for each label. The weight \(W\) acts only on the multiplicity space within each block. Tracing out the two multiplicities gives the state \(h\) on the boundary algebras. The inverse operation on this state is local. In each block one tensors back the corresponding normalized multiplicity state on that side, since conditioned on the labels the two multiplicities occur as a product independent of the matrix factors. Thus data processing \cite{Lind} in both directions preserves mutual information. One can equivalently cancel the conditional multiplicity entropies directly in \(S(X)+S(Y)-S(XY)\).
+
+Relative entropy with respect to the product of the marginals can be evaluated using any faithful product tracial reference, since its logarithms cancel. In our reference the expression is \(\tau(h\log h)-\tau_X(h_X\log h_X)-\tau_Y(h_Y\log h_Y)\). Expanding the first term proves the formula. At \(C_0\), \eqref{eq:p0} gives two marginal contributions each equal to \(\D(P_0\Vert\pi)\) and a joint contribution in \(J\) equal to that same quantity. We use \(0\log0=0\).
+\end{proof}
+
+\section{Uniformity and the first correction}
+
+\begin{lemma}\label{lem:err}
+For \(m\) large, put \(\eta=\delta\min(1,Lq)\) with \(\delta\) from \eqref{eq:decay}. Then
+\[
+ |Z-Z(0)|+\tau_X|h_X-h_X(0)|+\tau_Y|h_Y-h_Y(0)|\le C_G\eta,
+ \qquad \eta=O_G(m^{-1}).
+\]
+Consequently
+\[
+ J(C)=-\D(P\Vert\pi)+O_G\left(\frac{\log(2m)}m\right).
+\]
+When \(q=s/m^2\) with \(s>0\) fixed the last error is \(O_{G,s}(1/m)\).
+\end{lemma}
+\begin{proof}
+Subtract one from \(wv\) in \(\tau((C-C_0)wv)\). Lemma~\ref{lem:belt} and \(\norm{wv-1}_\infty\le C_G\delta\) give the estimate for \(Z\). The bound \(Lq e^{-c_Gm^2q}=O_G(1/m)\) and \eqref{eq:z0} bound \(Z\) away from zero. For the first marginal the unnormalized difference equals \(w\tau_Y((C-C_0)(v-1))\). Contractivity of partial trace in normalized trace norm gives the desired estimate after division. Interchanging the sides gives the second estimate. Measuring the central projections gives \(\norm{P-P_0}_1\le C_G\eta\).
+
+Both marginal densities are bounded above by a group-dependent constant since \(wv\le g^4\) and both partial traces of \(C\) are one. The same holds at \(C_0\). On a bounded interval, \(f(x)=x\log x\) satisfies \(|f(x)|\le C|x-1|\). This bounds the change in the numerator of \eqref{eq:j} by \(C_G\eta\). For the marginal terms, two bounded positive matrices at normalized trace distance \(d\le1/2\) satisfy
+\[
+ |\tau(f(A))-\tau(f(B))|\le C d\log(e/d).
+\]
+Indeed, replace \(f(x)\) by \(f(x+d)\) at uniform cost \(O(d\log(e/d))\). Differentiate its trace along the segment from \(A\) to \(B\), using cyclicity and the derivative bound on the shifted interval. This argument also bounds the change of the classical divergence since \(\min_a\pi_a\ge g^{-2}\). The first conclusion follows.
+
+For fixed \(s>0\) the last bound in Lemma~\ref{lem:disk} is uniformly positive for large \(m\). Both marginals, and both charge densities relative to \(\pi\), are then bounded away from zero by the partial-trace identities. The derivative is bounded without regularization, proving the improvement.
+\end{proof}
+
+\begin{lemma}\label{lem:deriv}
+For \(0<q\le1\),
+\[
+ \tau(h\log C)-2L\ell
+ =-\beta q\left.\frac{\dd}{\dd t}\log Z(t)\right|_{t=q}.
+\]
+The absolute value of this expression is \(O_G(\log(2m)/m)\).
+\end{lemma}
+\begin{proof}
+Let \(F\) count failed belt checks. On their simultaneous eigenspaces
+\[
+ C(t)=\bigg(\frac{g}{1+(g-1)t}\bigg)^{2L} t^F.
+\]
+Thus \(qZ'(q)/Z=\tau(hF)-2Lb\), and the expectation of \(\log C\) under \(C\) is \(2L\ell\). The difference of expectations equals \(-\beta(\tau(hF)-2Lb)\), proving the identity. Since \(\norm{wv/Z-1}_\infty\le C_G\delta\) and \(\tau(CF)=2Lb\), its absolute value is at most \(C_G\beta\delta L q\). With \(x=m^2q\), use boundedness of \(xe^{-c_Gx}(1+|\log x|)\) to obtain the stated bound.
+\end{proof}
+
+Combining Lemmas~\ref{lem:mi}--\ref{lem:deriv} proves \eqref{eq:main}. At \(q=0\) take the finite-dimensional limit.
+
+\paragraph{Two-temperature partition sum.}
+Define \(b_k(t)=r(t)+(1-r(t))z_k/g\) and
+\[
+ R=r(q)^{8m^2} r(t)^L,\qquad
+ B_k=b_k(q)^{8m^2}b_k(t)^L,\qquad
+ \lambda_k=\left(r(q)^{8m^2+2}r(t)^L\right)^{\one[k\ne e]} .
+\]
+Then
+\begin{equation}\label{eq:sphere}
+ Z(t)=g\sum_{k\in G}\lambda_k
+       \left(\frac{B_k}{z_k}+\left(1-\frac1{z_k}\right)R\right).
+\end{equation}
+To verify this, fix the gauge at one vertex to be \(k\) in the trace expansion of the full product. The two disks supply \(8m^2+2\) internal stars and \(8m^2\) faces. There are \(L\) further stars and \(L\) further faces at the belt. Gauge transport supplies \(\lambda_k\). On the punctured sphere the ordered based face loops multiply to the identity, and all but one freely generate, by cutting along arcs as in the disk. The product of the restricted face measures in \(Z(k)\), convolved at the identity, is \(R+(B_k-R)/z_k\). The remaining face is constrained, so its normalized factor is \(g\) times its probability mass. This yields \eqref{eq:sphere}. In particular the infinite-temperature sum is one and its zero-temperature limit with all checks frozen is \(g^2\), as required by the Euler characteristic and the one-dimensional ground space on the sphere.
+
+\begin{proof}[Proof of \eqref{eq:sharp}]
+For \(q=s/m^2\) and \(t=q\), use \(r(q)=1-gq+O_G(q^2)\) and \(b_k(q)=1-(g-z_k)q+O_G(q^2)\). Equation~\eqref{eq:sphere} gives
+\[
+ Z(q)=\mathcal F(s)+O_{G,s}(m^{-1}),\qquad
+ \left.m^{-1}Z'(t)\right|_{t=q}=\mathcal F'(s)+O_{G,s}(m^{-1}).
+\]
+In the derivative only belt factors vary. Each power \(r(t)^L\) has logarithmic derivative \(-8mg+O_{G,s}(m^{-1})\), and each \(b_k(t)^L\) gives \(-8m(g-z_k)+O_{G,s}(m^{-1})\). This explains the factor \(m\) in the second formula. Lemmas~\ref{lem:deriv} and \ref{lem:err} now give \eqref{eq:sharp} since \(\beta=2\log m-\log s\). The sum in \eqref{eq:profile} consists of positive multiples of nonincreasing exponentials, including a strictly decreasing term for \(g>1\).
+\end{proof}
+
+\begin{prop}[Crossover profile]\label{cor:profile}
+Suppose \(m^2q\to s\in[0,\infty]\). In \eqref{eq:law} replace \(r^M,r^N\) by \(e^{-4gs}\) and \(b_k^N\) by \(e^{-4(g-z_k)s}\), retaining one for a zero exponent. Denote the resulting law by \(p_s\). Then
+\[
+ P_a\longrightarrow
+ \frac{p_s(a)p_s(a^\star)}{\pi_a\mathcal F(s)}.
+\]
+At \(s=0\) the limiting correction is \(-2\log g\), and at \(s=\infty\) it is zero.
+\end{prop}
+\begin{proof}
+Both disk laws have the stated limit by \eqref{eq:law}. In \eqref{eq:sphere} hold the belt at \(t=0\) to see \(Z(0)\to\mathcal F(s)\). Apply \eqref{eq:p0} and Lemma~\ref{lem:err}. At the endpoints the disk law is respectively the vacuum point mass and \(\pi\).
+\end{proof}
+
+\section{The exterior-first limit}\label{sec:infty}
+
+There is another way to let the volume grow. Keep the first disk and its cut fixed, but enlarge the second disk without changing the rim. For example, attach arbitrarily many cylindrical rows of \(L\) quadrilaterals before capping with the original second square. Put \(I_{\rm ext}(m,q)\) equal to the limit of the bipartite mutual information along this sequence for \(0<q\le1\). This definition specifies the geometry and the order of limits. It requires no assertion about uniqueness of an infinite-volume state.
+
+\begin{theorem}\label{thm:ext}
+Set \(\Gamma_{\rm ext}=2L\ell-I_{\rm ext}(m,q)\) and write \(p_X\) for the first free disk law. The limit exists and satisfies
+\begin{equation}\label{eq:squeeze}
+ 2(1-g^{-1})^2 r^{2(N+L)}
+ \ \le\ \Gamma_{\rm ext}\ \le\ \D(p_X\Vert\pi),\qquad
+ 0\le\D(p_X\Vert\pi)-\Gamma_{\rm ext}
+ \le C_G\frac{\log(2m)}m .
+\end{equation}
+In particular for \(0<\beta<\infty\),
+\[
+ \lim_{m\to\infty}m^{-2}\log \Gamma_{\rm ext}=8\log r .
+\]
+If \(m^2q\to s\), the limiting correction to the perimeter term is \(-\D(p_s\Vert\pi)\).
+\end{theorem}
+\begin{proof}
+The disk argument applies to the second disk with its new face and vertex counts. Both diverge, so \(v\to1\) at each fixed positive \(q\). Its boundary algebra has fixed dimension. The limiting state restricted to the two boundary algebras is therefore \(h=wC\), with \(Z=1\), \(h_X=w\), and \(h_Y=\tau_X(wC)\). Formula \eqref{eq:exact} passes to the limit. Since \(\tau_Y C(t)=1\) identically, the derivative term vanishes. Thus
+\[
+ \Gamma_{\rm ext}=\tau_Y(h_Y\log h_Y).
+\]
+The output \(h_Y\) is a mixture of densities \(\tau_X(z_a C)/\pi_a\) with weights \(p_X(a)\). For input weights \(\pi_a\) the output is the identity. Relative entropy decreases under this preparation channel \cite{Lind}, proving the upper bound. With \(v=1\) the proof of Lemma~\ref{lem:err} gives the error in \eqref{eq:squeeze} because at a frozen belt the output has weights \(p_X(a^\star)\).
+
+For the lower bound measure whether the transported rim word \(y_{L-1}\cdots y_0\) is trivial. Under \(\tau_Y\) the probability is \(1/g\). In its expectation under \(wC\), the partial trace on \(Y\) with a diagonal observable kills all nonidentity belt gauges by Lemma~\ref{lem:alg}. Conditional on first rim labels \(x\), the \(y_i\) therefore have the law of independent left multiplications of \(x_i\) by variables of law \(\nu\). This follows by normalizing each surviving face factor against uniform \(y_i\). Conjugation invariance lets the multipliers pass through the ordered product without changing their joint law. Under \(w\) the first rim word has law \(\nu^{*N}\) by the disk counting argument. The measured probability is consequently \(g^{-1}+(1-g^{-1})r^{N+L}\). The classical Pinsker inequality for this binary observation gives the lower bound.
+
+Finally \(\D(p_X\Vert\pi)\le \sum_a(p_X(a)-\pi_a)^2/\pi_a=O_G(r^{2M_X})\) by the identity and nonidentity terms of \eqref{eq:law}, since \(M_X<N\). Taking logarithms proves the rate, and the profile follows from the uniform error.
+\end{proof}
+
+\section{Checks, interpretation and limits}
+
+The mechanism in the sphere calculation is visible in \eqref{eq:p0}. Each disk weights its own charge sectors. A belt with every check satisfied pairs the two labels and introduces an inverse factor of \(\pi_a\) in their joint probability. With an infinite exterior at positive temperature the second weight becomes one. The two limiting formulas therefore describe different physical preparations. Equation~\eqref{eq:sharp} also shows why a literal equality at finite size would fail for the coupled sphere.
+
+\paragraph{An abelian check.}
+For \(G=\mathbb Z_2\) the two labels are signs \(\epsilon,\eta\). Formula \eqref{eq:law} reduces to
+\[
+ p(\epsilon,\eta)=\tfrac14(1+\epsilon r^N)(1+\eta r^M).
+\]
+At \(s=0\) the limiting disk divergence is \(\log4\). The sphere perimeter term at zero temperature is \(2L\log2\), giving \(2(L-1)\log2\) for the mutual information, as for a pure toric-code state. For uniform \(q\) the normalized partition sum in \eqref{eq:sphere} reduces to \((1+r^{8m^2+L})(1+r^{8m^2+2+L})\), the two independent parity constraints.
+
+\paragraph{A nonabelian check.}
+For \(S_3\) the three centralizer orders are \(6,2,3\), with class sizes \(1,3,2\). Substitution into \eqref{eq:profile} gives
+\[
+ \mathcal F(s)=1+5e^{-48s}+9(e^{-80s}+e^{-96s})
+                   +4e^{-72s}+8e^{-96s}.
+\]
+Here the transposition coefficient \(9\) arises from the three elements with centralizer of order two. The table compares the normalizer, the limiting \(\D(P\Vert\pi)\), and the coefficient \(K(s)=-2s(\log\mathcal F)'(s)\) of the first correction. Values are rounded.
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+\(s\)&\(\mathcal F(s)\)&\(\D(P_{\rm lim}\Vert\pi)\)&\(K(s)\)\\
+\hline
+0     &36.000000&3.583519&0.000000\\
+0.010 &16.594066&3.478056&1.491004\\
+0.025 &5.927389&2.951101&3.082182\\
+0.050 &1.867631&1.405179&3.012359\\
+0.100 &1.048306&0.104219&0.485016\\
+0.250 &1.000031&0.000062&0.000740\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Finite checks.}
+The program \texttt{code/check\_small\_sphere.py} builds the full Gibbs state on small spheres in which each disk has
+one interior vertex joined to \(L\) rim vertices, for \((G,L)=(\mathbb Z_2,1),(\mathbb Z_2,2),(\mathbb Z_3,1),(S_3,1)\)
+and \(q=0.03,0.2,0.7\). The mutual information computed from that state agrees with the value obtained from the disk
+charge laws \eqref{eq:law} and the belt algebra, and the partition sum agrees with the analogue of
+\eqref{eq:sphere} with the face and vertex counts of these spheres, in all twelve cases to within \(10^{-12}\). The
+check covers the exact identities of Sections~2 and~3 and not the estimates in \(m\).
+
+The claims here are restricted to the given cuts, normalized check energies and edge tensor product. An extension to general fusion categories would need an analogue of both partial-trace identities and a quantitative estimate on sector weights. The argument makes no assumption about a gravitational interpretation of a lattice boundary.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does \eqref{eq:main} hold for every contractible cut in a general planar lattice? The disk law and the belt
+comparison use a cut crossed by one ring of \(L\) stars and \(L\) faces with a common labelling of the two rims; for
+a cut with corners or with vertices of the belt on one side only, the algebras of the two sides are not matched.
+\item Is the error \(O_G(m^{-1}\log(2m))\) sharp away from the scaling \(q=s/m^2\)? The uniform bound loses a
+logarithm in the continuity estimate for the two marginal entropies, which uses only trace distance.
+\item What is the term of order \(m\) in \(\log\Gamma_{\rm ext}\)? Theorem~\ref{thm:ext} fixes the leading
+term \(8m^2\log r\). The lower bound behaves like \(r^{8m^2+16m}\), since it measures the rim word alone, and the
+upper bound through the free disk law like \(r^{8m^2-8m}\).
+\item Does the analogous formula hold for string-net models built on a unitary fusion category that is not a group
+representation category? The proof uses the gauge action of \(G\) on rim labels to identify the two boundary
+algebras, and there is no such action in general.
+\item What happens on a cut of a torus, where the charge inside the cut is not determined by a contractible disk? The
+disk weights use that the face holonomies generate the fundamental group freely.
+\end{enumerate}
+
+\section*{Acknowledgments}
+
+The research was carried out with Math Brain~\cite{MathBrainRepo,MathBrainPaper}
+and the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+Y.~Shmalo was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant
+agreement No.~101041711), by Convex Nexus Capital, by the Israel Science
+Foundation (grant number 4101/25), and by Axia through the BRAG Research
+Partnership. Computational resources were provided in part by Google Cloud
+through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role
+there. Convex Nexus Capital is among the funders listed above.
+
+\section*{AI declaration}
+An OpenAI Codex agent developed the statements and proofs and wrote the draft of this paper. A Claude agent
+(Anthropic) checked the proofs, added the comparison with earlier work, wrote the program described under Finite
+checks and prepared the text for release. The argument builds on the boundary algebra and total-charge
+formula of \cite{YS}. It addresses the conjecture of Iblisdir, P\'erez-Garc\'ia, Aguado and Pachos
+\cite{IPAP1,IPAP}. The form used here is the one given by Ritz-Zwilling, Fuchs, Simon, Vidal and Soares
+\cite{RFSV,SRF}. The author
+directed the research programme and is responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+\section*{Table of notation}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.2\linewidth}p{.62\linewidth}r@{}}
+\toprule
+Symbol & Meaning & Page\\
+\midrule
+\(G,g,z_k\) & finite group, its order, order of the centralizer of \(k\) & \pageref{nt:group}\\
+\(m,L,N\) & half-side of the disks, rim length \(8m\), number of faces of a disk & \pageref{nt:group}\\
+\(X,Y\) & the two parts of the edge set & \pageref{nt:group}\\
+\(q,r,\nu,\ell\) & Boltzmann weight, normalized coupling, one-check law and its entropy gap & \pageref{nt:q}\\
+\(a,d_a,\pi_a\) & anyon charge, quantum dimension, \(d_a^2/g^2\) & \pageref{nt:q}\\
+\(P,p\) & charge law of the coupled system and of a free disk & \pageref{eq:law}\\
+\(z_a\) & central projection for the charge \(a\) & \pageref{eq:za}\\
+\(C,w,v,h\) & belt factor, disk densities, reduced state & \pageref{eq:z0}\\
+\(Z(t),\mathcal F(s)\) & partition sum with belt parameter \(t\) and its scaling limit & \pageref{eq:sphere}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{Kitaev}
+A.~Yu.~Kitaev, Fault-tolerant quantum computation by anyons,
+\emph{Ann. Physics} \textbf{303} (2003), 2--30.
+\href{https://arxiv.org/abs/quant-ph/9707021}{arXiv:quant-ph/9707021}.
+\bibitem{IPAP1}
+S.~Iblisdir, D.~P\'erez-Garc\'ia, M.~Aguado and J.~K.~Pachos,
+Scaling law for topologically ordered systems at finite temperature,
+\emph{Phys. Rev. B} \textbf{79} (2009), 134303.
+\href{https://arxiv.org/abs/0806.1853}{arXiv:0806.1853}.
+\bibitem{IPAP}
+S.~Iblisdir, D.~P\'erez-Garc\'ia, M.~Aguado and J.~K.~Pachos,
+Thermal states of anyonic systems,
+\emph{Nucl. Phys. B} \textbf{829} (2010), 401--424.
+\href{https://arxiv.org/abs/0812.4975}{arXiv:0812.4975}.
+\bibitem{RFSV}
+A.~Ritz-Zwilling, J.-N.~Fuchs, S.~H.~Simon and J.~Vidal,
+Finite-temperature properties of string-net models,
+\emph{Phys. Rev. B} \textbf{110} (2024), 155147.
+\href{https://arxiv.org/abs/2406.19713}{arXiv:2406.19713}.
+\bibitem{SRF}
+A.~O.~Soares, A.~Ritz-Zwilling and J.-N.~Fuchs,
+Extended string-net models with all anyons at finite temperature,
+\emph{Phys. Rev. B} \textbf{111} (2025), 235405.
+\href{https://arxiv.org/abs/2502.01454}{arXiv:2502.01454}.
+\bibitem{RDSVF}
+A.~Ritz-Zwilling, B.~Dou\c{c}ot, S.~H.~Simon, J.~Vidal and J.-N.~Fuchs,
+Partition function of the Kitaev quantum double model,
+\emph{Phys. Rev. B} \textbf{113} (2026), 165106.
+\href{https://arxiv.org/abs/2509.10876}{arXiv:2509.10876}.
+\bibitem{YS}
+Y.~Shmalo, Equilibrium states of Kitaev's quantum double models:
+uniqueness and anyon statistics, preprint.
+\href{https://doi.org/10.5281/zenodo.25620986}{doi:10.5281/zenodo.25620986}.
+\href{https://github.com/yspennstate/quantum-double-kms-uniqueness}{Source repository}.
+\bibitem{CC}
+C.~Castelnovo and C.~Chamon, Entanglement and topological entropy of the toric code at finite temperature,
+\emph{Phys. Rev. B} \textbf{76} (2007), 184442.
+\href{https://arxiv.org/abs/0704.3616}{arXiv:0704.3616}.
+\bibitem{Lind}
+G.~Lindblad, Completely positive maps and entropy inequalities,
+\emph{Comm. Math. Phys.} \textbf{40} (1975), 147--151.
+\href{https://doi.org/10.1007/BF01609396}{doi:10.1007/BF01609396}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}
