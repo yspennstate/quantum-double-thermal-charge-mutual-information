@@ -9,7 +9,7 @@ on a family of cuts on the sphere (two square disks joined by a belt of plaquett
 the temperature, and computes the first correction when the temperature falls as the area grows. For the toric code the entropies at
 positive temperature were computed earlier by Castelnovo and Chamon.
 
-- `main.pdf`, `main.tex`: the paper.
+- [`main.pdf`](main.pdf), `main.tex`: the paper.
 - `code/check_small_sphere.py`: compares the mutual information of the full Gibbs state on small spheres with the
   value given by the exact reduction of the paper (numpy).
 
